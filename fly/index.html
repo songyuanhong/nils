@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>尼尔斯骑鹅旅行记 · 飞出书页</title>
+<meta name="description" content="轻点振翅，松手滑翔。跟着白鹭飞上天空，或是去水边看看野鸭。芦花岛藏着六张明信片。">
+<meta name="twitter:card" content="player">
+<meta name="twitter:site" content="@SongH31946">
+<meta name="twitter:creator" content="@SongH31946">
+<meta name="twitter:title" content="尼尔斯骑鹅旅行记 · 飞出书页">
+<meta name="twitter:description" content="轻点振翅，松手滑翔。跟着白鹭飞上天空，或是去水边看看野鸭。芦花岛藏着六张明信片。">
+<meta name="twitter:image" content="https://songyuanhong.github.io/nils/fly/cover.jpg">
+<meta name="twitter:image:alt" content="尼尔斯骑着一只白鹅，飞出摊开的童话书，朝芦苇湖上空的晚霞飞去。">
+<meta name="twitter:player" content="https://songyuanhong.github.io/nils/fly/play/">
+<meta name="twitter:player:width" content="405">
+<meta name="twitter:player:height" content="720">
+<meta property="og:type" content="website">
+<meta property="og:title" content="尼尔斯骑鹅旅行记 · 飞出书页">
+<meta property="og:description" content="轻点振翅，松手滑翔。跟着白鹭飞上天空，或是去水边看看野鸭。芦花岛藏着六张明信片。">
+<meta property="og:image" content="https://songyuanhong.github.io/nils/fly/cover.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="1600">
+<meta property="og:image:alt" content="尼尔斯骑着一只白鹅，飞出摊开的童话书，朝芦苇湖上空的晚霞飞去。">
+<meta property="og:url" content="https://songyuanhong.github.io/nils/fly/">
+<link rel="canonical" href="https://songyuanhong.github.io/nils/fly/">
+<meta name="theme-color" content="#24374b">
+<link rel="icon" href="data:,">
+<link rel="preload" href="./start.webp" as="image" fetchpriority="high">
+<link rel="preload" href="./media/Flight.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Flight;src:url("./media/Flight.ttf") format("truetype");font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{display:grid;place-items:center;background:#26415c;font-family:"Songti SC","Noto Serif SC",serif}
+body:before{content:"";position:fixed;inset:-64px;background:center/cover url("./start.webp");filter:blur(38px) brightness(.64) saturate(.8);pointer-events:none}
+#screen{isolation:isolate;position:relative;overflow:hidden;box-shadow:0 8px 70px #0f18275e;width:min(100vw,59.26vh);height:min(100vh,240.27vw);background:linear-gradient(#274f77,#b5c5d1 38%,#ffdeb1 50%,#533826);color:#fff8e5}
+#screen:not(.ready):before{content:"";position:absolute;inset:0;background:center center/100% 100% no-repeat url("./start.webp");pointer-events:none}
+canvas{width:100%;height:100%;visibility:hidden;touch-action:none;cursor:pointer;display:block;-webkit-user-select:none;user-select:none}
+#status{position:absolute;bottom:7%;left:0;width:100%;font-size:1rem;text-align:center;text-shadow:0 1px 6px #271706;letter-spacing:.09em}
+#track{width:34%;margin:13px auto 0;height:2px;background:#fff4d644;overflow:hidden;border-radius:2px}
+#progress{transform-origin:left;background:#fff2ce;height:100%;transform:scaleX(.02);transition:transform .24s ease}
+button{width:44px;height:44px;cursor:pointer;position:absolute;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));padding:4px;color:#fff9e6;display:grid;place-items:center;border:0;background:none;visibility:hidden;touch-action:manipulation}
+button svg{width:36px;height:36px;border:1px solid #fff7de75;background:#1a314553;border-radius:50%;padding:8px}
+button:not(.off) .slash,button.off .wave{display:none}
+:focus-visible{outline:2px solid #fff5d9;outline-offset:-3px}
+</style>
+<script defer src="./flight.js"></script>
+</head>
+<body>
+<main id="screen">
+<div id="status" role="status"><span id="caption">风从书里吹来了…</span><div id="track"><div id="progress"></div></div></div>
+<canvas tabindex="0" aria-label="尼尔斯骑鹅旅行记 · 飞出书页。轻点或按空格起飞。看到白鹭时点三下，或松手滑翔看野鸭。收到明信片后点到处逛逛，拖动转向，点箭头跟飞。" width="720" height="1280"></canvas>
+<button type="button" id="mute" aria-label="静音" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="wave" d="M15.5 9q3 3 0 6M18 6q6 6 0 12"/><path class="slash" d="m16 10 5 5m0-5-5 5"/></svg></button>
+</main>
+</body></html>
